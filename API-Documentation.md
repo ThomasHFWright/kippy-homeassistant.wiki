@@ -649,13 +649,13 @@ The integration normalizes the payload to:
 Following this sequence mirrors the integration’s normal update cycle and provides a reliable baseline for Postman collections or
 automated regression suites.
 
-## TODO – Additional API coverage
+# TODO – Additional API coverage
 
 The following endpoints have been observed in the official Kippy clients but are **not yet implemented** in the Home Assistant
 integration. The outlines below capture our current understanding so future contributors can add support and extend this
 document with verified responses once the integration adopts each call.
 
-### TODO: `POST /v2/GetBaseAppDataV2.php`
+## TODO: `POST /v2/GetBaseAppDataV2.php`
 
 _Status: Not implemented in the integration._
 
@@ -744,7 +744,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/kippymap_flashLight.php`
+## TODO: `POST /v2/kippymap_flashLight.php`
 
 Used to turn the flashing light on/off on a Kippy device.
 
@@ -781,7 +781,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/kippymap_getGeofences.php`
+## TODO: `POST /v2/kippymap_getGeofences.php`
 
 Gets the geofence map points that have been set up previously.
 
@@ -828,7 +828,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/kippymap_getLastNotification.php`
+## TODO: `POST /v2/kippymap_getLastNotification.php`
 
 Could be useful for tracking whether pet has left a geofence zone?
 
@@ -868,7 +868,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/kippymap_setGeofence.php`
+## TODO: `POST /v2/kippymap_setGeofence.php`
 
 _Status: Not implemented in the integration._
 
@@ -909,7 +909,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/kippymap_sound.php`
+## TODO: `POST /v2/kippymap_sound.php`
 
 _Status: Not implemented in the integration._
 
@@ -946,7 +946,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/register_tokenDevice.php`
+## TODO: `POST /v2/register_tokenDevice.php`
 
 _Status: Not implemented in the integration._
 
@@ -988,7 +988,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/vita/UDPetDetail.php`
+## TODO: `POST /v2/vita/UDPetDetail.php`
 
 _Status: Not implemented in the integration._
 
@@ -1042,7 +1042,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/vita/UDPetSave.php`
+## TODO: `POST /v2/vita/UDPetSave.php`
 
 _Status: Not implemented in the integration._
 
@@ -1104,7 +1104,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/vita/petSaveActivityProfile.php`
+## TODO: `POST /v2/vita/petSaveActivityProfile.php`
 
 _Status: Not implemented in the integration._
 
@@ -1138,7 +1138,7 @@ _Status: Not implemented in the integration._
 }
 ```
 
-### TODO: `POST /v2/vita/petSaveTimeZone.php`
+## TODO: `POST /v2/vita/petSaveTimeZone.php`
 
 _Status: Not implemented in the integration._
 
