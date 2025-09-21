@@ -648,3 +648,526 @@ The integration normalizes the payload to:
 
 Following this sequence mirrors the integration’s normal update cycle and provides a reliable baseline for Postman collections or
 automated regression suites.
+
+## TODO – Additional API coverage
+
+The following endpoints have been observed in the official Kippy clients but are **not yet implemented** in the Home Assistant
+integration. The outlines below capture our current understanding so future contributors can add support and extend this
+document with verified responses once the integration adopts each call.
+
+### TODO: `POST /v2/GetBaseAppDataV2.php`
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `app_version` | string | Client version string |
+| `cultureID` | string | Locale/culture identifier (`"en-US"`, `"it-IT"`, …) |
+| `tutorials_version` | string | Cached tutorial data version the client already has |
+| `data_version` | string | Cached static data version the client already has |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "app_version": "2.9.9",
+  "cultureID": "en-US",
+  "tutorials_version": "2024.04",
+  "data_version": "2024.03"
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0,
+  "app_settings": {
+    "dictionaryUrl": "https://cdn.kippy.eu/dictionaries/en.json",
+    "dictionaryUrlActive": "1",
+    "dictionaryVersion": "2024.04",
+    "registrationProcessVersion": "1.9",
+    "app_store_version_android": "2.9.10",
+    "app_store_version_ios": "2.9.12",
+    "app_min_version_android": "2.8.0",
+    "app_min_version_ios": "2.8.0",
+    "stories_under_maintenance": "0",
+    "social_under_maintenance": "0"
+  },
+  "contains_tutorials": true,
+  "app_settings_tutorials": [
+    {
+      "key": "welcome",
+      "active": "1",
+      "viewType": "video",
+      "downloadAtStartup": "0",
+      "url": "https://cdn.kippy.eu/tutorials/welcome.mp4",
+      "baseContentUrl": "https://cdn.kippy.eu/tutorials/"
+    }
+  ],
+  "contains_data": true,
+  "app_settings_data": {
+    "kinds": [
+      {
+        "id": 4,
+        "Name": "Dog",
+        "Support_Breeds": "1",
+        "petlink_id": "DOG"
+      }
+    ],
+    "languages": [
+      {
+        "id": 1,
+        "language": "English",
+        "code": "EN",
+        "tag": "en-US"
+      }
+    ],
+    "countries": [
+      {
+        "id": 39,
+        "name": "Italy",
+        "phone_country_code": "+39",
+        "country_code": "IT",
+        "support_states": "1"
+      }
+    ]
+  }
+}
+```
+
+### TODO: `POST /v2/kippymap_flashLight.php`
+
+Used to turn the flashing light on/off on a Kippy device.
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `kippy_id` | integer | Target tracker identifier |
+| `duration` | integer | Requested flash-light duration in seconds |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "kippy_id": 67890,
+  "duration": 30
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0,
+  "next_call_time": 1714390800
+}
+```
+
+### TODO: `POST /v2/kippymap_getGeofences.php`
+
+Gets the geofence map points that have been set up previously.
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo"
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0,
+  "geofence_list": [
+    {
+      "id": "1234",
+      "geofenceID": "0987",
+      "geofenceGUID": "ab22kska-abcd-dcba-1234-6b5f4cc81234",
+      "geofenceName": "Home",
+      "geofenceCreationDate": "2025-09-21 09:30:00",
+      "point_1_lat": "01.01060",
+      "point_1_long": "02.02020",
+      "point_2_lat": "01.01040",
+      "point_2_long": "02.02030",
+      "point_3_lat": "01.01020",
+      "point_3_long": "02.02040"
+    }
+  ]
+}
+```
+
+### TODO: `POST /v2/kippymap_getLastNotification.php`
+
+Could be useful for tracking whether pet has left a geofence zone?
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `kippy_id` | integer | Target tracker identifier |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "kippy_id": 67890
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0,
+  "notificationID": "99887766",
+  "img_src": "https://cdn.kippy.eu/notifications/99887766.jpg",
+  "date": "2024-04-28",
+  "time": "21:45:12",
+  "timestamp": 1714343112,
+  "text": "Rex exited geofence Home"
+}
+```
+
+### TODO: `POST /v2/kippymap_setGeofence.php`
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `kippy_id` | integer | Target tracker identifier |
+| `marker1_lat` … `marker6_lng` | string | Polygon points that define the geofence (strings with decimal degrees) |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "kippy_id": 67890,
+  "marker1_lat": "01.01010",
+  "marker1_lng": "02.02020",
+  "marker2_lat": "01.01020",
+  "marker2_lng": "02.02030",
+  "marker3_lat": "01.01030",
+  "marker3_lng": "02.02040",
+  "marker4_lat": "01.01040",
+  "marker4_lng": "02.02050"
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0
+}
+```
+
+### TODO: `POST /v2/kippymap_sound.php`
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `kippy_id` | integer | Target tracker identifier |
+| `sound_duration` | integer | Duration to play the ringtone in seconds |
+| `sound_id` | integer | Identifier for the ringtone to play |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "kippy_id": 67890,
+  "sound_duration": 20,
+  "sound_id": 2
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0,
+  "next_call_time": 1714390800
+}
+```
+
+### TODO: `POST /v2/register_tokenDevice.php`
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `timezone` | number | Local timezone offset in hours |
+| `app_identity_evo` | string | Secondary identity used by the mobile apps |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `platform_device` | string | Platform identifier (e.g. Android = `"10"`) |
+| `token_device` | string | Push token issued by FCM/APNs |
+| `original_platform_token` | string | Raw token supplied by the OS |
+| `app_version` | string | Client version string |
+| `device_name` | string | Friendly device name |
+| `sandbox` | boolean | Indicates if the token belongs to a sandbox environment |
+
+### Example request
+
+```json
+{
+  "timezone": 2.0,
+  "app_identity_evo": "1",
+  "app_identity": "evo",
+  "platform_device": "10",
+  "token_device": "fcm-token-abc123",
+  "original_platform_token": "fcm-token-abc123",
+  "app_version": "2.9.9",
+  "device_name": "Pixel 8",
+  "sandbox": false
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0
+}
+```
+
+### TODO: `POST /v2/vita/UDPetDetail.php`
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `petID` | integer | Target pet identifier |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "petID": 12345
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0,
+  "petDetails": [
+    {
+      "petID": "12345",
+      "Name": "Rex",
+      "KippyID": "54321",
+      "ImageID": "98765",
+      "ImageCloudURL": "https://cdn.kippy.eu/pets/12345/avatar.jpg",
+      "BirthDate": "2019-06-12",
+      "KindID": "4",
+      "BreedtypeID": "401",
+      "BreedID": "40102",
+      "Weight": "12",
+      "PreciseWeight": "12.4",
+      "Lenght": "55",
+      "PreciseLength": "55.2",
+      "Gender": "M",
+      "Sterilized": "1",
+      "ActivityProfile": "standard",
+      "ColourID": "15",
+      "LivingEnvironment": "garden"
+    }
+  ]
+}
+```
+
+### TODO: `POST /v2/vita/UDPetSave.php`
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `petID` | integer | Pet identifier to update |
+| `petName` | string | Display name |
+| `imageID` | integer | Avatar identifier |
+| `petBirthDate` | string | Birth date in `YYYY-MM-DD` format |
+| `petWeight` | number | Rounded weight in kilograms |
+| `petLenght` | number | Rounded length in centimeters |
+| `petPreciseWeight` | number | Weight with decimal precision |
+| `petPreciseLenght` | number | Length with decimal precision |
+| `petGender` | string | `"M"` or `"F"` |
+| `petSterilized` | string | `"1"` for yes, `"0"` for no |
+| `petKindID` | integer | Species identifier |
+| `petBreedID` | integer | Breed identifier |
+| `petBreedtypeID` | integer | Breed group identifier |
+| `petActivityProfile` | string | Activity profile slug |
+| `petLivingEnvironment` | string | Environment slug |
+| `petColourID` | integer | Coat colour identifier |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "petID": 12345,
+  "petName": "Rex",
+  "imageID": 98765,
+  "petBirthDate": "2019-06-12",
+  "petWeight": 12,
+  "petLenght": 55,
+  "petPreciseWeight": 12.4,
+  "petPreciseLenght": 55.2,
+  "petGender": "M",
+  "petSterilized": "1",
+  "petKindID": 4,
+  "petBreedID": 40102,
+  "petBreedtypeID": 401,
+  "petActivityProfile": "standard",
+  "petLivingEnvironment": "garden",
+  "petColourID": 15
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0
+}
+```
+
+### TODO: `POST /v2/vita/petSaveActivityProfile.php`
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `petID` | integer | Target pet identifier |
+| `petActivityProfile` | string | New activity profile slug |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "petID": 12345,
+  "petActivityProfile": "sport"
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0
+}
+```
+
+### TODO: `POST /v2/vita/petSaveTimeZone.php`
+
+_Status: Not implemented in the integration._
+
+**Proposed request fields**
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `app_code` | string | Session token from `/v2/login.php` |
+| `app_verification_code` | string | Verification token from `/v2/login.php` |
+| `app_identity` | string | Client identity (`"evo"`) |
+| `petID` | integer | Target pet identifier |
+| `timeZoneID` | integer | Backend timezone identifier |
+
+### Example request
+
+```json
+{
+  "app_code": "appcode12345",
+  "app_verification_code": "appverificationcode1234567890",
+  "app_identity": "evo",
+  "petID": 12345,
+  "timeZoneID": 110
+}
+```
+
+### Example success response
+
+```json
+{
+  "return": 0
+}
+```
