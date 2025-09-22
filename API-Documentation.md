@@ -279,8 +279,8 @@ below:
 {
   "return": 0,
   "data": {
-    "lat": 45.464211,
-    "lng": 9.191383,
+    "lat": 2.0202020,
+    "lng": 1.0101010,
     "radius": 12,
     "altitude": 102,
     "localization_tecnology": "2",
@@ -298,8 +298,8 @@ below:
 
 ```json
 {
-  "gps_latitude": 45.464211,
-  "gps_longitude": 9.191383,
+  "gps_latitude": 2.0202020,
+  "gps_longitude": 1.0101010,
   "gps_accuracy": 12,
   "gps_altitude": 102,
   "localization_technology": "GPS",
