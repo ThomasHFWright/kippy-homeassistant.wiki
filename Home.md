@@ -2,7 +2,17 @@
 
 This page documents the entities exposed by the Kippy integration and the controls you can adjust inside Home Assistant. It is based on the current implementation in this repository.
 
-## User-editable options
+## Device update interval
+
+The **Kippy devices update frequency** number entity controls how often the integration refreshes data for every tracker on the account. It defaults to **15 minutes** and accepts any value from **1 to 1440 minutes** in one-minute steps.
+
+### Adjusting in Home Assistant
+
+1. Open **Settings → Devices & Services → Kippy**.
+2. Locate the `Kippy devices update frequency` number entity in the `Kippy options` menu.
+3. Enter the desired number of minutes; the integration immediately applies the new interval to future API refreshes.
+
+## User-editable options per pet
 
 These controls let you tune how the tracker behaves or trigger manual refreshes.
 
